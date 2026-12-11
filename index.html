@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DocSize — Govt Exam Photo, Signature &amp; PDF Resizer (KB / MB)</title>
+  <meta name="description" content="Resize and compress Photo, Signature, and PDF documents to exact KB or MB for SSC, UPSC, IBPS, RRB, NEET, PAN Card & Passport. 100% browser processing." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom sleek dropdown arrow & subtle scroll polish */
+    select.custom-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2.2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      background-size: 1.1rem;
+      padding-right: 2.5rem;
+    }
+    .dark select.custom-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2.2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    }
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      animation: spinSlow 0.8s linear infinite;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(600px circle at 50% -40px, rgba(99, 102, 241, 0.14), transparent 70%),
+        radial-gradient(400px circle at 85% 120px, rgba(16, 185, 129, 0.08), transparent 65%);
+    }
+    .dark .hero-glow {
+      background:
+        radial-gradient(650px circle at 50% -40px, rgba(99, 102, 241, 0.22), transparent 70%),
+        radial-gradient(420px circle at 85% 140px, rgba(16, 185, 129, 0.10), transparent 65%);
+    }
+  </style>
+</head>
+<body class="hero-glow bg-[#F6F8FC] text-slate-900 dark:bg-[#070B14] dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-600 selection:text-white min-h-screen">
+
+  <div class="max-w-xl mx-auto px-4 py-5 sm:py-8">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-indigo-500/25 ring-1 ring-white/20">
+          D
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Doc<span class="bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">Size</span></span>
+            <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300 border border-emerald-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Private
+            </span>
+          </div>
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Instant Govt Exam Photo, Signature &amp; PDF Compressor</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="themeToggleBtn"
+        aria-label="Toggle Light or Dark Mode"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/90 dark:bg-slate-900/90 backdrop-blur text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-xs transition cursor-pointer"
+      >
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </header>
+
+    <!-- Hero Title -->
+    <div class="text-center mb-6">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold tracking-wide mb-2.5">
+        <span>⚡</span>
+        <span>SSC • UPSC • IBPS • RRB • NEET • PAN • PDF</span>
+      </div>
+      <h1 class="text-2xl sm:text-[30px] leading-tight font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Resize Photo, Signature &amp; PDF to <span class="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 dark:from-indigo-400 dark:via-violet-400 dark:to-indigo-400 bg-clip-text text-transparent">Exact KB</span>
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+        Official exam dimensions &amp; crisp quality — 100% processed inside your browser.
+      </p>
+    </div>
+
+    <!-- =====================================================================
+         [AD SLOT 1: TOP BANNER]
+         Apna Adsterra / Google AdSense ka TOP banner code neeche <aside> ke 
+         andar paste karein (jahan "PASTE YOUR TOP AD CODE HERE" likha hai).
+         ===================================================================== -->
+    <aside aria-label="Advertisement Top" id="adTopSlot" class="mb-5 overflow-hidden flex items-center justify-center text-center empty:hidden">
+      <!-- 👇 PASTE YOUR TOP AD CODE HERE (e.g. 320x50 or 728x90 Banner) 👇 -->
+    </aside>
+    <!-- ==================== END OF AD SLOT 1 (TOP BANNER) ================== -->
+
+    <!-- Main 3-Step Tool Card -->
+    <main class="space-y-4">
+
+      <!-- STEP 1: Select Exam / Document Preset Dropdown -->
+      <section class="bg-white/95 dark:bg-slate-900/95 backdrop-blur rounded-2xl border border-slate-200/90 dark:border-slate-800/90 p-4 sm:p-5 shadow-sm shadow-slate-200/50 dark:shadow-none">
+        <div class="flex items-center justify-between mb-2.5">
+          <label for="presetSelect" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold inline-flex items-center justify-center">1</span>
+            <span>Select Exam / Preset</span>
+          </label>
+          <span id="presetTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+            Custom Mode
+          </span>
+        </div>
+
+        <select
+          id="presetSelect"
+          class="custom-select w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300/90 dark:border-slate-700 text-sm sm:text-[15px] font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition cursor-pointer"
+        >
+          <option value="custom">Custom Size (Any Photo / PDF — Enter exact KB/MB)</option>
+          <optgroup label="SSC (CGL, CHSL, GD, MTS, JE)">
+            <option value="ssc_photo">SSC — Passport Photo (20–50 KB • 3.5×4.5 cm)</option>
+            <option value="ssc_sign">SSC — Signature (10–20 KB • 4.0×2.0 cm)</option>
+          </optgroup>
+          <optgroup label="UPSC (CSE, NDA, CDS, CAPF)">
+            <option value="upsc_photo">UPSC — Photograph (20–300 KB • 350×350 px min)</option>
+            <option value="upsc_sign">UPSC — Signature (20–300 KB • 350×350 px min)</option>
+          </optgroup>
+          <optgroup label="Banking (IBPS PO/Clerk, SBI, RBI)">
+            <option value="ibps_photo">IBPS / SBI — Photo (20–50 KB • 200×230 px)</option>
+            <option value="ibps_sign">IBPS / SBI — Signature (10–20 KB • 140×60 px)</option>
+          </optgroup>
+          <optgroup label="Railway (RRB NTPC, Group D, ALP)">
+            <option value="rrb_photo">RRB Railway — Photo (20–50 KB • 3.5×4.5 cm)</option>
+            <option value="rrb_sign">RRB Railway — Signature (10–40 KB • 3.5×1.5 cm)</option>
+          </optgroup>
+          <optgroup label="NTA Exams (NEET, JEE Main, CUET)">
+            <option value="nta_photo">NTA (NEET/JEE/CUET) — Photo (10–200 KB)</option>
+            <option value="nta_sign">NTA (NEET/JEE/CUET) — Signature (4–30 KB)</option>
+          </optgroup>
+          <optgroup label="ID Cards &amp; Official Services">
+            <option value="pan_photo">PAN Card (NSDL / UTIITSL) — Photo (Max 50 KB • 213×213 px)</option>
+            <option value="pan_sign">PAN Card (NSDL / UTIITSL) — Signature (Max 50 KB • 400×200 px)</option>
+            <option value="passport_photo">Passport Seva — Photo (20–100 KB • 2×2 inch)</option>
+          </optgroup>
+          <optgroup label="Documents, Marksheets &amp; Certificates">
+            <option value="pdf_300">Exam Certificate / Marksheet PDF (Max 300 KB)</option>
+            <option value="pdf_500">Exam Certificate / Marksheet PDF (Max 500 KB)</option>
+          </optgroup>
+        </select>
+
+        <!-- Official Spec Helper Badge -->
+        <div id="specBadge" class="mt-2.5 flex items-start gap-2 px-3 py-2.5 rounded-xl bg-gradient-to-r from-indigo-50/90 to-violet-50/70 dark:from-indigo-950/50 dark:to-violet-950/30 border border-indigo-200/60 dark:border-indigo-800/50 text-xs text-indigo-950 dark:text-indigo-200">
+          <span class="mt-0.5 shrink-0">ℹ️</span>
+          <div class="leading-relaxed">
+            <p id="specText" class="font-medium">
+              Upload any JPG, PNG, WebP, or PDF and enter your required KB/MB size below.
+            </p>
+            <p class="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
+              <strong class="font-semibold text-amber-700 dark:text-amber-400">Disclaimer:</strong> Preset sizes are general references — please verify exact KB &amp; dimension rules in your official exam notification before uploading.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Upload File & Target Size -->
+      <section class="bg-white/95 dark:bg-slate-900/95 backdrop-blur rounded-2xl border border-slate-200/90 dark:border-slate-800/90 p-4 sm:p-5 shadow-sm shadow-slate-200/50 dark:shadow-none space-y-4">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-2.5">
+            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold inline-flex items-center justify-center">2</span>
+            <span>Upload File &amp; Confirm Target Size</span>
+          </span>
+
+          <!-- Dropzone & Dual Mobile Pickers -->
+          <div
+            id="dropZone"
+            class="rounded-xl border-2 border-dashed border-indigo-200 dark:border-slate-700 bg-gradient-to-b from-indigo-50/35 to-slate-50/80 dark:from-indigo-950/20 dark:to-slate-950/70 p-4 text-center transition-colors"
+          >
+            <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 mb-3">
+              Tap below to select from Gallery or File Manager (or drop file here)
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                id="pickPhotoBtn"
+                class="min-h-[48px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 active:scale-[0.99] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm shadow-indigo-600/20 transition cursor-pointer"
+              >
+                <span>🖼️</span>
+                <span>Choose Photo / Signature</span>
+              </button>
+
+              <button
+                type="button"
+                id="pickPdfBtn"
+                class="min-h-[48px] px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-indigo-50/60 dark:hover:bg-slate-800 active:scale-[0.99] text-slate-800 dark:text-slate-100 border border-slate-300/90 dark:border-slate-700 hover:border-indigo-400 font-semibold text-sm flex items-center justify-center gap-2 shadow-2xs transition cursor-pointer"
+              >
+                <span>📄</span>
+                <span>Choose PDF Document</span>
+              </button>
+            </div>
+
+            <input
+              type="file"
+              id="photoInput"
+              accept="image/jpeg,image/png,image/webp"
+              class="hidden"
+            />
+            <input
+              type="file"
+              id="pdfInput"
+              accept="application/pdf"
+              class="hidden"
+            />
+          </div>
+
+          <!-- Selected File Card -->
+          <div
+            id="fileCard"
+            class="hidden mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 items-center justify-between gap-3"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="fileThumbWrap" class="w-12 h-12 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center overflow-hidden shrink-0">
+                <img id="fileThumbImg" alt="Preview" class="w-full h-full object-cover hidden" />
+                <span id="filePdfBadge" class="hidden text-xs font-extrabold text-rose-600 dark:text-rose-400">PDF</span>
+              </div>
+              <div class="min-w-0">
+                <p id="fileNameText" class="text-sm font-bold text-slate-900 dark:text-white truncate">—</p>
+                <p id="fileMetaText" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">—</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="removeFileBtn"
+              class="shrink-0 min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:text-rose-600 hover:border-rose-300 dark:hover:text-rose-400 transition cursor-pointer"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+
+        <!-- Target Size Input + KB/MB Dropdown -->
+        <div>
+          <label for="targetSizeInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+            Target Output Size (Adjustable)
+          </label>
+          <div class="grid grid-cols-[minmax(0,1fr)_104px] gap-2.5 w-full">
+            <input
+              type="number"
+              id="targetSizeInput"
+              value="45"
+              min="1"
+              max="50000"
+              step="any"
+              inputmode="decimal"
+              placeholder="e.g. 45"
+              class="w-full min-w-0 min-h-[48px] px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-base font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition"
+            />
+            <select
+              id="targetUnitSelect"
+              aria-label="Target size unit"
+              class="custom-select w-full min-h-[48px] px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition cursor-pointer"
+            >
+              <option value="KB" selected>KB</option>
+              <option value="MB">MB</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Subtle Contextual Toggle: Signature Ink Contrast -->
+        <div id="signatureEnhanceWrap" class="hidden pt-1">
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="enhanceSignatureCheck"
+              checked
+              class="w-4 h-4 rounded accent-indigo-600 cursor-pointer"
+            />
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              Enhance Signature Ink Contrast <span class="font-normal text-slate-500 dark:text-slate-400">(crisp dark ink on pure white paper)</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Error Alert -->
+        <div id="errorAlert" role="alert" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-xs sm:text-sm font-semibold text-rose-700 dark:text-rose-300"></div>
+      </section>
+
+      <!-- STEP 3: Process & Download -->
+      <section class="bg-white/95 dark:bg-slate-900/95 backdrop-blur rounded-2xl border border-slate-200/90 dark:border-slate-800/90 p-4 sm:p-5 shadow-sm shadow-slate-200/50 dark:shadow-none">
+        <button
+          type="button"
+          id="processBtn"
+          disabled
+          class="w-full min-h-[52px] px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:from-slate-200 disabled:to-slate-200 dark:disabled:from-slate-800 dark:disabled:to-slate-800 disabled:text-slate-500 dark:disabled:text-slate-500 disabled:shadow-none disabled:cursor-not-allowed text-white font-bold text-base flex items-center justify-center gap-2.5 shadow-md shadow-indigo-600/25 transition cursor-pointer"
+        >
+          <svg id="btnSpinner" class="hidden w-5 h-5 spinner" viewBox="0 0 24 24" fill="none">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+            <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <span id="processBtnText">Select a File to Resize &amp; Compress</span>
+        </button>
+
+        <!-- Status Notice -->
+        <div id="statusNotice" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+
+        <!-- Result Panel -->
+        <div id="resultPanel" class="hidden mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+              <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Original</span>
+              <strong id="statOrig" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">—</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+              <span class="block text-[11px] font-medium text-emerald-700 dark:text-emerald-300">Final Size</span>
+              <strong id="statFinal" class="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">—</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60">
+              <span class="block text-[11px] font-medium text-indigo-700 dark:text-indigo-300">Reduced</span>
+              <strong id="statSaved" class="text-sm sm:text-base font-extrabold text-indigo-600 dark:text-indigo-400">—</strong>
+            </div>
+          </div>
+
+          <!-- Before / After Visual Verification for Images -->
+          <div id="compareGrid" class="hidden grid-cols-2 gap-2.5">
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2 text-center">
+              <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Original</span>
+              <div class="h-32 sm:h-36 rounded-lg bg-white dark:bg-slate-900 flex items-center justify-center overflow-hidden">
+                <img id="beforePreviewImg" alt="Original file preview" class="max-h-full max-w-full object-contain" />
+              </div>
+            </div>
+            <div class="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20 p-2 text-center">
+              <span class="block text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mb-1.5">Resized Output</span>
+              <div class="h-32 sm:h-36 rounded-lg bg-white dark:bg-slate-900 flex items-center justify-center overflow-hidden">
+                <img id="afterPreviewImg" alt="Resized file preview" class="max-h-full max-w-full object-contain" />
+              </div>
+            </div>
+          </div>
+
+          <!-- One-Tap Download Button -->
+          <a
+            id="downloadLink"
+            href="#download"
+            download="resized-file.jpg"
+            class="w-full min-h-[52px] px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white font-bold text-base flex items-center justify-center gap-2 shadow-md shadow-emerald-600/25 transition"
+          >
+            <span>⬇</span>
+            <span id="downloadBtnLabel">Download File</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         [AD SLOT 2: BOTTOM BANNER]
+         Apna Adsterra / Google AdSense ka BOTTOM banner code neeche <aside> ke 
+         andar paste karein (jahan "PASTE YOUR BOTTOM AD CODE HERE" likha hai).
+         ===================================================================== -->
+    <aside aria-label="Advertisement Bottom" id="adBottomSlot" class="mt-5 overflow-hidden flex items-center justify-center text-center empty:hidden">
+      <!-- 👇 PASTE YOUR BOTTOM AD CODE HERE (e.g. 300x250 or Responsive Banner) 👇 -->
+    </aside>
+    <!-- ================== END OF AD SLOT 2 (BOTTOM BANNER) ================ -->
+
+    <!-- Minimal Collapsible Privacy & Usage Footer -->
+    <footer class="mt-5 text-center">
+      <details class="inline-block text-left w-full rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 px-4 py-2.5">
+        <summary class="text-xs font-semibold text-slate-600 dark:text-slate-400 cursor-pointer select-none flex items-center justify-between">
+          <span>🔒 100% Local Browser Processing — Privacy &amp; Tips</span>
+          <span class="text-[11px] text-indigo-600 dark:text-indigo-400">Details</span>
+        </summary>
+        <div class="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 space-y-1.5 leading-relaxed">
+          <p><strong>Zero Server Upload:</strong> Your photos, signatures, marksheets, and PDFs are compressed entirely inside your device's browser. Nothing is ever uploaded to any external server.</p>
+          <p><strong>Best Results:</strong> Select your exam preset from Step 1 to auto-apply recommended KB limits and dimensions. Transparent PNG signatures are automatically placed on a clean white background for portal acceptance.</p>
+          <p><strong>Exam Spec Disclaimer:</strong> Exam boards update photo, signature, and PDF size guidelines periodically. Always cross-check the latest official notification before final form submission.</p>
+        </div>
+      </details>
+    </footer>
+  </div>
+
+  <!-- Client-Side Engines (Loaded with graceful offline fallback handling) -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+
+      // Safe localStorage wrapper (prevents SecurityError in sandboxed frames)
+      const safeStore = {
+        get(key) {
+          try { return window.localStorage.getItem(key); } catch (_) { return null; }
+        },
+        set(key, val) {
+          try { window.localStorage.setItem(key, val); } catch (_) {}
+        }
+      };
+
+      // Theme Management
+      function setTheme(mode) {
+        const isDark = mode === "dark";
+        document.documentElement.classList.toggle("dark", isDark);
+        $("themeIcon").textContent = isDark ? "☀️" : "🌙";
+        $("themeLabel").textContent = isDark ? "Light" : "Dark";
+        safeStore.set("docsize_theme_v2", mode);
+      }
+
+      const storedTheme = safeStore.get("docsize_theme_v2");
+      const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setTheme(storedTheme || (systemDark ? "dark" : "light"));
+
+      $("themeToggleBtn").addEventListener("click", () => {
+        const currentlyDark = document.documentElement.classList.contains("dark");
+        setTheme(currentlyDark ? "light" : "dark");
+      });
+
+      // Exam & Document Presets Configuration
+      const PRESETS = {
+        custom: {
+          tag: "Custom Mode",
+          kind: "any",
+          size: 100,
+          unit: "KB",
+          width: null,
+          height: null,
+          fit: "contain",
+          prefix: "resized",
+          spec: "Upload any JPG, PNG, WebP, or PDF and enter your required KB/MB size below."
+        },
+        ssc_photo: {
+          tag: "SSC Photo",
+          kind: "photo",
+          size: 45,
+          unit: "KB",
+          width: 350,
+          height: 450,
+          fit: "cover",
+          prefix: "ssc_photo",
+          spec: "Official SSC Spec: 20 KB to 50 KB • 3.5 cm × 4.5 cm (350×450 px) • JPEG format."
+        },
+        ssc_sign: {
+          tag: "SSC Signature",
+          kind: "signature",
+          size: 18,
+          unit: "KB",
+          width: 400,
+          height: 200,
+          fit: "contain",
+          prefix: "ssc_signature",
+          spec: "Official SSC Spec: 10 KB to 20 KB • 4.0 cm × 2.0 cm (400×200 px) • Black/Blue ink on white."
+        },
+        upsc_photo: {
+          tag: "UPSC Photo",
+          kind: "photo",
+          size: 150,
+          unit: "KB",
+          width: 450,
+          height: 450,
+          fit: "cover",
+          prefix: "upsc_photo",
+          spec: "Official UPSC Spec: 20 KB to 300 KB • Minimum 350×350 px (1:1 square) • JPEG format."
+        },
+        upsc_sign: {
+          tag: "UPSC Signature",
+          kind: "signature",
+          size: 80,
+          unit: "KB",
+          width: 450,
+          height: 450,
+          fit: "contain",
+          prefix: "upsc_signature",
+          spec: "Official UPSC Spec: 20 KB to 300 KB • Minimum 350×350 px • Clear signature on white."
+        },
+        ibps_photo: {
+          tag: "IBPS / SBI Photo",
+          kind: "photo",
+          size: 45,
+          unit: "KB",
+          width: 200,
+          height: 230,
+          fit: "cover",
+          prefix: "ibps_photo",
+          spec: "Official IBPS/SBI Spec: 20 KB to 50 KB • 200 × 230 px • Light background JPEG."
+        },
+        ibps_sign: {
+          tag: "IBPS / SBI Sign",
+          kind: "signature",
+          size: 18,
+          unit: "KB",
+          width: 140,
+          height: 60,
+          fit: "contain",
+          prefix: "ibps_signature",
+          spec: "Official IBPS/SBI Spec: 10 KB to 20 KB • 140 × 60 px • Black ink on white paper."
+        },
+        rrb_photo: {
+          tag: "RRB Photo",
+          kind: "photo",
+          size: 45,
+          unit: "KB",
+          width: 350,
+          height: 450,
+          fit: "cover",
+          prefix: "rrb_photo",
+          spec: "Official RRB Railway Spec: 20 KB to 50 KB • 3.5 cm × 4.5 cm • Color JPEG."
+        },
+        rrb_sign: {
+          tag: "RRB Signature",
+          kind: "signature",
+          size: 32,
+          unit: "KB",
+          width: 350,
+          height: 150,
+          fit: "contain",
+          prefix: "rrb_signature",
+          spec: "Official RRB Railway Spec: 10 KB to 40 KB • 3.5 cm × 1.5 cm • Running hand on white."
+        },
+        nta_photo: {
+          tag: "NTA Photo",
+          kind: "photo",
+          size: 120,
+          unit: "KB",
+          width: 350,
+          height: 450,
+          fit: "cover",
+          prefix: "nta_photo",
+          spec: "Official NTA (NEET/JEE/CUET) Spec: 10 KB to 200 KB • White background • JPEG."
+        },
+        nta_sign: {
+          tag: "NTA Signature",
+          kind: "signature",
+          size: 24,
+          unit: "KB",
+          width: 350,
+          height: 150,
+          fit: "contain",
+          prefix: "nta_signature",
+          spec: "Official NTA (NEET/JEE/CUET) Spec: 4 KB to 30 KB • Clear ink on white paper."
+        },
+        pan_photo: {
+          tag: "PAN Photo",
+          kind: "photo",
+          size: 45,
+          unit: "KB",
+          width: 213,
+          height: 213,
+          fit: "cover",
+          prefix: "pan_photo",
+          spec: "Official PAN (NSDL/UTIITSL) Spec: Max 50 KB • 213 × 213 px (3.5 × 2.5 cm) • JPEG."
+        },
+        pan_sign: {
+          tag: "PAN Signature",
+          kind: "signature",
+          size: 40,
+          unit: "KB",
+          width: 400,
+          height: 200,
+          fit: "contain",
+          prefix: "pan_signature",
+          spec: "Official PAN (NSDL/UTIITSL) Spec: Max 50 KB • 400 × 200 px • Black ink on white."
+        },
+        passport_photo: {
+          tag: "Passport Photo",
+          kind: "photo",
+          size: 85,
+          unit: "KB",
+          width: 413,
+          height: 531,
+          fit: "cover",
+          prefix: "passport_photo",
+          spec: "Official Passport Seva Spec: 20 KB to 100 KB • 2 × 2 inch / 35 × 45 mm • White background."
+        },
+        pdf_300: {
+          tag: "PDF ≤ 300 KB",
+          kind: "pdf",
+          size: 280,
+          unit: "KB",
+          width: null,
+          height: null,
+          fit: "contain",
+          prefix: "document",
+          spec: "Exam Certificate / Marksheet PDF: Optimized under 300 KB while preserving text legibility."
+        },
+        pdf_500: {
+          tag: "PDF ≤ 500 KB",
+          kind: "pdf",
+          size: 480,
+          unit: "KB",
+          width: null,
+          height: null,
+          fit: "contain",
+          prefix: "document",
+          spec: "Exam Certificate / Marksheet PDF: Optimized under 500 KB with crisp multi-page clarity."
+        }
+      };
+
+      // Application State
+      let selectedFile = null;
+      let selectedType = null; // "image" | "pdf"
+      let originalImageUrl = null;
+      let outputBlobUrl = null;
+      let pdfBufferCache = null;
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return "0 B";
+        if (bytes < 1024) return bytes + " B";
+        const kb = bytes / 1024;
+        if (kb < 1024) return kb.toFixed(1) + " KB";
+        return (kb / 1024).toFixed(2) + " MB";
+      }
+
+      function setError(msg) {
+        const el = $("errorAlert");
+        el.textContent = msg || "";
+        el.classList.toggle("hidden", !msg);
+      }
+
+      function setNotice(msg, tone) {
+        const el = $("statusNotice");
+        if (!msg) {
+          el.classList.add("hidden");
+          el.textContent = "";
+          return;
+        }
+        el.textContent = msg;
+        el.className = "mt-3 p-3 rounded-xl text-xs sm:text-sm font-semibold ";
+        if (tone === "warn") {
+          el.className += "bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300";
+        } else {
+          el.className += "bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300";
+        }
+      }
+
+      function clearOutput() {
+        $("resultPanel").classList.add("hidden");
+        $("compareGrid").classList.add("hidden");
+        $("compareGrid").classList.remove("grid");
+        setNotice("");
+        if (outputBlobUrl) {
+          URL.revokeObjectURL(outputBlobUrl);
+          outputBlobUrl = null;
+        }
+      }
+
+      function updateActionState() {
+        const val = parseFloat($("targetSizeInput").value);
+        const validSize = !isNaN(val) && val > 0;
+        const ready = Boolean(selectedFile && validSize);
+        $("processBtn").disabled = !ready;
+        if (!selectedFile) {
+          $("processBtnText").textContent = "Select a File to Resize & Compress";
+        } else if (!validSize) {
+          $("processBtnText").textContent = "Enter Valid Target Size";
+        } else {
+          const unit = $("targetUnitSelect").value;
+          $("processBtnText").textContent = `Resize & Compress to ${val} ${unit}`;
+        }
+      }
+
+      function applyPreset(key) {
+        const p = PRESETS[key] || PRESETS.custom;
+        $("presetTag").textContent = p.tag;
+        $("specText").textContent = p.spec;
+        $("targetSizeInput").value = p.size;
+        $("targetUnitSelect").value = p.unit;
+
+        const showSignToggle = p.kind === "signature" && selectedType !== "pdf";
+        $("signatureEnhanceWrap").classList.toggle("hidden", !showSignToggle);
+
+        clearOutput();
+        updateActionState();
+      }
+
+      $("presetSelect").addEventListener("change", (e) => {
+        applyPreset(e.target.value);
+      });
+
+      $("targetSizeInput").addEventListener("input", updateActionState);
+      $("targetUnitSelect").addEventListener("change", updateActionState);
+
+      // File Pickers
+      $("pickPhotoBtn").addEventListener("click", () => $("photoInput").click());
+      $("pickPdfBtn").addEventListener("click", () => $("pdfInput").click());
+
+      $("photoInput").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) handleIncomingFile(f);
+        e.target.value = "";
+      });
+
+      $("pdfInput").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) handleIncomingFile(f);
+        e.target.value = "";
+      });
+
+      // Drag & Drop support
+      const dropZone = $("dropZone");
+      ["dragenter", "dragover"].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.add("border-indigo-500", "bg-indigo-50/40", "dark:bg-indigo-950/30");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove("border-indigo-500", "bg-indigo-50/40", "dark:bg-indigo-950/30");
+        });
+      });
+      dropZone.addEventListener("drop", (e) => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handleIncomingFile(f);
+      });
+
+      $("removeFileBtn").addEventListener("click", () => {
+        selectedFile = null;
+        selectedType = null;
+        pdfBufferCache = null;
+        if (originalImageUrl) {
+          URL.revokeObjectURL(originalImageUrl);
+          originalImageUrl = null;
+        }
+        $("fileCard").classList.add("hidden");
+        $("fileCard").classList.remove("flex");
+        setError("");
+        clearOutput();
+        updateActionState();
+      });
+
+      async function handleIncomingFile(file) {
+        setError("");
+        clearOutput();
+
+        const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name || "");
+        const isImg = (file.type && /^image\/(jpeg|png|webp)$/i.test(file.type)) || /\.(jpe?g|png|webp)$/i.test(file.name || "");
+
+        if (!isPdf && !isImg) {
+          setError("Please select a JPG, PNG, WebP image or a PDF document.");
+          return;
+        }
+
+        if (originalImageUrl) {
+          URL.revokeObjectURL(originalImageUrl);
+          originalImageUrl = null;
+        }
+
+        selectedFile = file;
+        $("fileNameText").textContent = file.name || (isPdf ? "document.pdf" : "image.jpg");
+
+        if (isPdf) {
+          selectedType = "pdf";
+          pdfBufferCache = new Uint8Array(await file.arrayBuffer());
+          $("fileThumbImg").classList.add("hidden");
+          $("filePdfBadge").classList.remove("hidden");
+          $("fileMetaText").textContent = `PDF Document • ${formatBytes(file.size)}`;
+          $("signatureEnhanceWrap").classList.add("hidden");
+
+          // Auto-switch preset to PDF 300 KB if user currently had a photo/signature preset selected
+          const curPreset = PRESETS[$("presetSelect").value];
+          if (curPreset && (curPreset.kind === "photo" || curPreset.kind === "signature")) {
+            $("presetSelect").value = "pdf_300";
+            applyPreset("pdf_300");
+          }
+        } else {
+          selectedType = "image";
+          pdfBufferCache = null;
+          originalImageUrl = URL.createObjectURL(file);
+          $("filePdfBadge").classList.add("hidden");
+          $("fileThumbImg").src = originalImageUrl;
+          $("fileThumbImg").classList.remove("hidden");
+
+          // Load natural dimensions for display
+          const dimInfo = await new Promise((resolve) => {
+            const im = new Image();
+            im.onload = () => resolve(`${im.width}×${im.height} px`);
+            im.onerror = () => resolve("Image");
+            im.src = originalImageUrl;
+          });
+          $("fileMetaText").textContent = `${dimInfo} • ${formatBytes(file.size)}`;
+
+          // If user had a PDF preset selected, switch to Custom so photo resizes smoothly
+          const curPreset = PRESETS[$("presetSelect").value];
+          if (curPreset && curPreset.kind === "pdf") {
+            $("presetSelect").value = "custom";
+            applyPreset("custom");
+          } else {
+            const showSign = curPreset && curPreset.kind === "signature";
+            $("signatureEnhanceWrap").classList.toggle("hidden", !showSign);
+          }
+        }
+
+        $("fileCard").classList.remove("hidden");
+        $("fileCard").classList.add("flex");
+        updateActionState();
+      }
+
+      // Helper: Promise-based Canvas to Blob
+      function canvasToBlob(canvas, mime, quality) {
+        return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+      }
+
+      // Multi-step progressive downscaler (avoids jagged aliasing on faces & text)
+      function scaleProgressive(source, srcW, srcH, dstW, dstH) {
+        let cur = source;
+        let cw = srcW;
+        let ch = srcH;
+
+        while (cw * 0.5 > dstW && ch * 0.5 > dstH) {
+          const nw = Math.round(cw * 0.5);
+          const nh = Math.round(ch * 0.5);
+          const step = document.createElement("canvas");
+          step.width = nw;
+          step.height = nh;
+          const sctx = step.getContext("2d");
+          sctx.imageSmoothingEnabled = true;
+          sctx.imageSmoothingQuality = "high";
+          sctx.drawImage(cur, 0, 0, nw, nh);
+          cur = step;
+          cw = nw;
+          ch = nh;
+        }
+
+        const out = document.createElement("canvas");
+        out.width = dstW;
+        out.height = dstH;
+        const ctx = out.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, dstW, dstH);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(cur, 0, 0, dstW, dstH);
+        return out;
+      }
+
+      // Fit image to preset dimensions (cover for photos, contain with white margin for signatures)
+      function renderFittedCanvas(img, targetW, targetH, fitMode) {
+        if (!targetW || !targetH) {
+          return scaleProgressive(img, img.width, img.height, img.width, img.height);
+        }
+
+        const out = document.createElement("canvas");
+        out.width = targetW;
+        out.height = targetH;
+        const ctx = out.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, targetW, targetH);
+
+        const srcRatio = img.width / img.height;
+        const dstRatio = targetW / targetH;
+
+        if (fitMode === "cover") {
+          let sx = 0, sy = 0, sw = img.width, sh = img.height;
+          if (srcRatio > dstRatio) {
+            sw = Math.round(img.height * dstRatio);
+            sx = Math.round((img.width - sw) / 2);
+          } else {
+            sh = Math.round(img.width / dstRatio);
+            // Bias slightly toward top so head/face isn't cropped
+            sy = Math.round((img.height - sh) * 0.25);
+          }
+          const cropCanvas = document.createElement("canvas");
+          cropCanvas.width = sw;
+          cropCanvas.height = sh;
+          cropCanvas.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+          const scaled = scaleProgressive(cropCanvas, sw, sh, targetW, targetH);
+          ctx.drawImage(scaled, 0, 0);
+        } else {
+          // Contain with clean 6% white padding for signatures
+          const padX = Math.round(targetW * 0.06);
+          const padY = Math.round(targetH * 0.06);
+          const availW = Math.max(10, targetW - padX * 2);
+          const availH = Math.max(10, targetH - padY * 2);
+          let dw = availW;
+          let dh = Math.round(dw / srcRatio);
+          if (dh > availH) {
+            dh = availH;
+            dw = Math.round(dh * srcRatio);
+          }
+          const dx = Math.round((targetW - dw) / 2);
+          const dy = Math.round((targetH - dh) / 2);
+          const scaled = scaleProgressive(img, img.width, img.height, dw, dh);
+          ctx.drawImage(scaled, dx, dy);
+        }
+        return out;
+      }
+
+      // Signature Ink Contrast Enhancer: cleans paper background to pure white & deepens ink
+      function applySignatureContrast(canvas) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const ctx = canvas.getContext("2d");
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          if (lum > 195) {
+            // Pure white background
+            d[i] = 255;
+            d[i + 1] = 255;
+            d[i + 2] = 255;
+          } else {
+            // Deepen ink strokes while keeping blue/black tint intact
+            const factor = Math.max(0.25, lum / 210);
+            d[i] = Math.round(r * factor);
+            d[i + 1] = Math.round(g * factor);
+            d[i + 2] = Math.round(b * factor);
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+        return canvas;
+      }
+
+      // IMAGE COMPRESSION ENGINE
+      async function processImageFile(file, targetBytes, preset, enhanceSign) {
+        const imgUrl = URL.createObjectURL(file);
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const im = new Image();
+            im.onload = () => resolve(im);
+            im.onerror = () => reject(new Error("Could not decode image file."));
+            im.src = imgUrl;
+          });
+
+          // Render base canvas (always composited onto #FFFFFF for clean JPEG export)
+          let baseCanvas = renderFittedCanvas(img, preset.width, preset.height, preset.fit);
+          if (preset.kind === "signature" && enhanceSign) {
+            baseCanvas = applySignatureContrast(baseCanvas);
+          }
+
+          // Try full base dimensions first, then gentle scale steps only if needed to fit tight KB target
+          const scaleSteps = [1.0, 0.88, 0.76, 0.64, 0.52, 0.40, 0.30];
+          let smallestBlob = null;
+
+          for (let sIdx = 0; sIdx < scaleSteps.length; sIdx++) {
+            const sc = scaleSteps[sIdx];
+            const w = Math.max(40, Math.round(baseCanvas.width * sc));
+            const h = Math.max(30, Math.round(baseCanvas.height * sc));
+            const workCanvas = sc === 1.0
+              ? baseCanvas
+              : scaleProgressive(baseCanvas, baseCanvas.width, baseCanvas.height, w, h);
+
+            let lo = 0.35;
+            let hi = 0.95;
+            let bestFit = null;
+
+            for (let iter = 0; iter < 9; iter++) {
+              const mid = (lo + hi) / 2;
+              const blob = await canvasToBlob(workCanvas, "image/jpeg", mid);
+              if (!blob) break;
+              if (blob.size <= targetBytes) {
+                bestFit = blob;
+                lo = mid; // Push quality as high as possible within target budget
+              } else {
+                hi = mid;
+              }
+            }
+
+            if (bestFit) {
+              return {
+                blob: bestFit,
+                exact: true,
+                note: `Resized to ${w}×${h} px (${formatBytes(bestFit.size)}) with crisp JPEG clarity.`
+              };
+            }
+
+            const floorBlob = await canvasToBlob(workCanvas, "image/jpeg", 0.35);
+            if (floorBlob && (!smallestBlob || floorBlob.size < smallestBlob.size)) {
+              smallestBlob = floorBlob;
+            }
+          }
+
+          return {
+            blob: smallestBlob || file,
+            exact: Boolean(smallestBlob && smallestBlob.size <= targetBytes),
+            note: "Compressed to lowest readable size for your target budget."
+          };
+        } finally {
+          URL.revokeObjectURL(imgUrl);
+        }
+      }
+
+      // Multi-page JPEG PDF Assembler
+      function buildJpegPdf(pages) {
+        const enc = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const pushStr = (s) => { const u = enc.encode(s); chunks.push(u); offset += u.length; };
+        const pushBin = (u) => { chunks.push(u); offset += u.length; };
+
+        pushStr("%PDF-1.4\n");
+        const xref = [0];
+        const pageRefs = [];
+        const objs = {};
+        let nextObj = 3;
+
+        for (const p of pages) {
+          const binStr = atob(p.b64);
+          const bytes = new Uint8Array(binStr.length);
+          for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+
+          const imgObj = nextObj++;
+          const cntObj = nextObj++;
+          const pgObj = nextObj++;
+          pageRefs.push(pgObj);
+
+          const drawCmd = `q\n${p.w} 0 0 ${p.h} 0 0 cm\n/Im0 Do\nQ\n`;
+          objs[imgObj] = {
+            head: `${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.pxW} /Height ${p.pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`,
+            bin: bytes,
+            tail: `\nendstream\nendobj\n`
+          };
+          objs[cntObj] = {
+            head: `${cntObj} 0 obj\n<< /Length ${drawCmd.length} >>\nstream\n${drawCmd}endstream\nendobj\n`
+          };
+          objs[pgObj] = {
+            head: `${pgObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${p.w} ${p.h}] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${cntObj} 0 R >>\nendobj\n`
+          };
+        }
+
+        objs[1] = { head: `1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n` };
+        objs[2] = { head: `2 0 obj\n<< /Type /Pages /Kids [${pageRefs.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageRefs.length} >>\nendobj\n` };
+
+        for (let id = 1; id < nextObj; id++) {
+          xref[id] = offset;
+          pushStr(objs[id].head);
+          if (objs[id].bin) {
+            pushBin(objs[id].bin);
+            pushStr(objs[id].tail);
+          }
+        }
+
+        const startXref = offset;
+        pushStr(`xref\n0 ${nextObj}\n0000000000 65535 f \n`);
+        for (let id = 1; id < nextObj; id++) {
+          pushStr(String(xref[id]).padStart(10, "0") + " 00000 n \n");
+        }
+        pushStr(`trailer\n<< /Size ${nextObj} /Root 1 0 R >>\nstartxref\n${startXref}\n%%EOF`);
+        return new Blob(chunks, { type: "application/pdf" });
+      }
+
+      // PDF COMPRESSION ENGINE (Stage 1: Vector Pako Flate + Never-Increase Guard; Stage 2: Byte-Budget Solver)
+      async function processPdfFile(bytesArr, origFile, targetBytes) {
+        const origSize = origFile.size;
+
+        // Never-Increase Guard: already fits target size
+        if (origSize <= targetBytes) {
+          return {
+            blob: origFile,
+            exact: true,
+            unchanged: true,
+            note: `Your PDF is already ${formatBytes(origSize)} (within target). Kept original sharp file.`
+          };
+        }
+
+        let bestVectorBlob = null;
+
+        // Stage 1: Structural cleanup + level-9 pako zlib stream recompression (100% vector text)
+        if (window.PDFLib) {
+          try {
+            const { PDFDocument, PDFName, PDFRawStream } = window.PDFLib;
+            const pdfDoc = await PDFDocument.load(bytesArr.slice(0), { ignoreEncryption: true });
+            const pako = window.pako || null;
+
+            if (pako) {
+              const objects = pdfDoc.context.enumerateIndirectObjects();
+              for (const [, obj] of objects) {
+                if (obj instanceof PDFRawStream) {
+                  const subtype = obj.dict.get(PDFName.of("Subtype"));
+                  const filter = obj.dict.get(PDFName.of("Filter"));
+                  const filterStr = filter ? filter.toString() : "";
+                  if (subtype !== PDFName.of("Image") && obj.contents && obj.contents.length > 512) {
+                    try {
+                      let raw = null;
+                      if (!filter) raw = obj.contents;
+                      else if (filterStr === "/FlateDecode") raw = pako.inflate(obj.contents);
+                      if (raw && raw.length > 0) {
+                        const deflated = pako.deflate(raw, { level: 9 });
+                        if (deflated && deflated.length + 12 < obj.contents.length) {
+                          obj.contents = deflated;
+                          obj.dict.set(PDFName.of("Filter"), PDFName.of("FlateDecode"));
+                          obj.dict.delete(PDFName.of("DecodeParms"));
+                        }
+                      }
+                    } catch (_) {}
+                  }
+                }
+              }
+            }
+
+            const repackedBytes = await pdfDoc.save({ useObjectStreams: true });
+            if (repackedBytes.length < origSize) {
+              bestVectorBlob = new Blob([repackedBytes], { type: "application/pdf" });
+              if (bestVectorBlob.size <= targetBytes) {
+                return {
+                  blob: bestVectorBlob,
+                  exact: true,
+                  unchanged: false,
+                  note: "Optimized lossless vector streams (100% sharp vector text preserved)."
+                };
+              }
+            }
+          } catch (_) {}
+        }
+
+        // Stage 2: Heavy scanned PDF rendering + binary-search byte-budget solver via pdf.js
+        if (!window.pdfjsLib) {
+          if (bestVectorBlob && bestVectorBlob.size < origSize) {
+            return {
+              blob: bestVectorBlob,
+              exact: false,
+              unchanged: false,
+              note: "Offline vector optimization applied (PDF raster engine unavailable offline)."
+            };
+          }
+          throw new Error("PDF engine is still loading or offline. Please check internet connection and try again.");
+        }
+
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        let doc;
+        try {
+          doc = await window.pdfjsLib.getDocument({ data: bytesArr.slice(0) }).promise;
+        } catch (_) {
+          // Fallback without worker if worker blocked
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = "";
+          doc = await window.pdfjsLib.getDocument({ data: bytesArr.slice(0), disableWorker: true }).promise;
+        }
+
+        const numPages = doc.numPages;
+        const baseScale = numPages <= 3 ? 1.8 : (numPages <= 8 ? 1.45 : 1.15);
+        const renderedPages = [];
+
+        for (let p = 1; p <= numPages; p++) {
+          const page = await doc.getPage(p);
+          const vp1 = page.getViewport({ scale: 1.0 });
+          const rvp = page.getViewport({ scale: baseScale });
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(rvp.width));
+          canvas.height = Math.max(1, Math.round(rvp.height));
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: ctx, viewport: rvp }).promise;
+          renderedPages.push({
+            canvas,
+            pdfW: Number(vp1.width.toFixed(2)),
+            pdfH: Number(vp1.height.toFixed(2))
+          });
+        }
+        if (typeof doc.destroy === "function") doc.destroy();
+
+        const resSteps = [1.0, 0.85, 0.72, 0.60, 0.48, 0.36];
+        let bestCandidate = bestVectorBlob;
+
+        for (const rScale of resSteps) {
+          const scaledList = renderedPages.map((rp) => {
+            const tw = Math.max(160, Math.round(rp.canvas.width * rScale));
+            const th = Math.max(160, Math.round(rp.canvas.height * rScale));
+            const sc = rScale === 1.0
+              ? rp.canvas
+              : scaleProgressive(rp.canvas, rp.canvas.width, rp.canvas.height, tw, th);
+            return { sc, tw, th, pdfW: rp.pdfW, pdfH: rp.pdfH };
+          });
+
+          // Check minimum readable floor (0.35 quality) at this resolution
+          const lowPayload = scaledList.map((item) => ({
+            b64: item.sc.toDataURL("image/jpeg", 0.35).split(",")[1],
+            w: item.pdfW,
+            h: item.pdfH,
+            pxW: item.tw,
+            pxH: item.th
+          }));
+          const lowPdf = buildJpegPdf(lowPayload);
+
+          if (lowPdf.size < origSize && (!bestCandidate || lowPdf.size < bestCandidate.size)) {
+            bestCandidate = lowPdf;
+          }
+          if (lowPdf.size > targetBytes) continue;
+
+          // Binary search quality [0.35 .. 0.90] to maximize text sharpness inside targetBytes
+          let lo = 0.35;
+          let hi = 0.90;
+          let fitPdf = lowPdf.size < origSize ? lowPdf : null;
+
+          for (let step = 0; step < 8; step++) {
+            const mid = (lo + hi) / 2;
+            const payload = scaledList.map((item) => ({
+              b64: item.sc.toDataURL("image/jpeg", mid).split(",")[1],
+              w: item.pdfW,
+              h: item.pdfH,
+              pxW: item.tw,
+              pxH: item.th
+            }));
+            const cand = buildJpegPdf(payload);
+            if (cand.size <= targetBytes && cand.size < origSize) {
+              fitPdf = cand;
+              lo = mid;
+            } else {
+              hi = mid;
+            }
+          }
+
+          if (fitPdf) {
+            return {
+              blob: fitPdf,
+              exact: true,
+              unchanged: false,
+              note: `Compressed ${numPages} ${numPages === 1 ? "page" : "pages"} to ${formatBytes(fitPdf.size)} with maximum legibility.`
+            };
+          }
+        }
+
+        // Never-Increase Guard fallback
+        if (bestCandidate && bestCandidate.size < origSize) {
+          return {
+            blob: bestCandidate,
+            exact: bestCandidate.size <= targetBytes,
+            unchanged: false,
+            note: `Reduced to ${formatBytes(bestCandidate.size)} while keeping ${numPages} page(s) readable.`
+          };
+        }
+
+        return {
+          blob: origFile,
+          exact: false,
+          unchanged: true,
+          note: "This PDF is already tightly compressed; kept original crisp file to protect text clarity."
+        };
+      }
+
+      // Main Action Trigger
+      $("processBtn").addEventListener("click", async () => {
+        if (!selectedFile) return;
+
+        const targetVal = parseFloat($("targetSizeInput").value);
+        const targetUnit = $("targetUnitSelect").value;
+        if (isNaN(targetVal) || targetVal <= 0) {
+          setError("Please enter a valid target size greater than 0.");
+          return;
+        }
+
+        const targetBytes = Math.round(targetUnit === "MB" ? targetVal * 1024 * 1024 : targetVal * 1024);
+        const presetKey = $("presetSelect").value;
+        const preset = PRESETS[presetKey] || PRESETS.custom;
+
+        setError("");
+        clearOutput();
+        $("processBtn").disabled = true;
+        $("btnSpinner").classList.remove("hidden");
+        $("processBtnText").textContent = "Optimizing Quality & Size...";
+
+        try {
+          let result;
+          let ext = "jpg";
+
+          if (selectedType === "image") {
+            const enhanceSign = $("enhanceSignatureCheck").checked;
+            result = await processImageFile(selectedFile, targetBytes, preset, enhanceSign);
+            ext = "jpg";
+          } else {
+            if (!pdfBufferCache) {
+              pdfBufferCache = new Uint8Array(await selectedFile.arrayBuffer());
+            }
+            result = await processPdfFile(pdfBufferCache, selectedFile, targetBytes);
+            ext = "pdf";
+          }
+
+          const outBlob = result.blob;
+          outputBlobUrl = URL.createObjectURL(outBlob);
+
+          // Smart filename like photo_45kb.jpg or document_280kb.pdf
+          const sizeLabel = outBlob.size >= 1024 * 1024
+            ? `${(outBlob.size / (1024 * 1024)).toFixed(1)}mb`
+            : `${Math.max(1, Math.round(outBlob.size / 1024))}kb`;
+          const smartFilename = `${preset.prefix}_${sizeLabel}.${ext}`;
+
+          $("downloadLink").href = outputBlobUrl;
+          $("downloadLink").download = smartFilename;
+          $("downloadBtnLabel").textContent = `Download File (${smartFilename})`;
+
+          $("statOrig").textContent = formatBytes(selectedFile.size);
+          $("statFinal").textContent = formatBytes(outBlob.size);
+          const savedPct = selectedFile.size > 0
+            ? Math.max(0, ((selectedFile.size - outBlob.size) / selectedFile.size) * 100).toFixed(1)
+            : "0.0";
+          $("statSaved").textContent = `${savedPct}%`;
+
+          // Show Before/After visual preview for images
+          if (selectedType === "image" && originalImageUrl) {
+            $("beforePreviewImg").src = originalImageUrl;
+            $("afterPreviewImg").src = outputBlobUrl;
+            $("compareGrid").classList.remove("hidden");
+            $("compareGrid").classList.add("grid");
+          }
+
+          $("resultPanel").classList.remove("hidden");
+          setNotice(result.note, result.exact ? "ok" : "warn");
+        } catch (err) {
+          setError(err && err.message ? err.message : "Failed to process file. Please try again.");
+        } finally {
+          $("btnSpinner").classList.add("hidden");
+          updateActionState();
+        }
+      });
+
+      // Initialize default preset view
+      applyPreset("custom");
+    })();
+  </script>
+</body>
+</html>
